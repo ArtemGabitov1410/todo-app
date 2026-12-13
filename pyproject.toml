@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "todo-app"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = [
+    "Flask==3.1.0",
+    "prometheus-client==0.21.1",
+    "gunicorn==23.0.0"
+]
+
+[tool.setuptools.packages.find]
+include = ["todo*"]
+
+[tool.setuptools.package-data]
+todo = ["templates/*.html"]

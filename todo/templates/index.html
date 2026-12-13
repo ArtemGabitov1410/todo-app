@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>To-Do List</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px #00000010;
+        }
+
+        h1, .subtitle {
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #64748b;
+        }
+
+        form {
+            display: flex;
+            gap: 8px;
+            margin: 0;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: white;
+            background: #2563eb;
+            cursor: pointer;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .edit-form {
+            flex: 1;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        .toggle {
+            background: #16a34a;
+        }
+
+        .footer {
+            color: #64748b;
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+   
+</head>
+
+<body>
+<div class="container">
+    <h1>Мои задачи</h1>
+    <p class="subtitle">Простой менеджер задач</p>
+
+    <form action="/add" method="post">
+        <input name="title"
+               placeholder="Введите новую задачу..."
+               required>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <div>
+        {% for task in tasks %}
+        <div class="task">
+
+            <form action="/toggle/{{ task[0] }}"
+                  method="post">
+                <button class="toggle">
+                    {% if task[2] %}✓{% else %}○{% endif %}
+                </button>
+            </form>
+
+            <form class="edit-form"
+                  action="/edit/{{ task[0] }}"
+                  method="post">
+
+                <input name="title"
+                       value="{{ task[1] }}"
+                       class="{{ 'done' if task[2] else '' }}"
+                       required>
+
+                <button>Сохранить</button>
+            </form>
+
+            <form action="/delete/{{ task[0] }}"
+                  method="post">
+                <button class="delete">Удалить</button>
+            </form>
+
+        </div>
+        {% else %}
+        <p class="subtitle">Пока нет задач.</p>
+        {% endfor %}
+    </div>
+
+    <p class="footer">
+        Всего задач: {{ tasks|length }}
+        ·
+        Выполнено: {{ tasks|selectattr('2')|list|length }}
+    </p>
+
+    <p class="footer">To-Do App v1.0</p>
+</div>
+</body>
+</html>
